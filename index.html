@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Under Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 900px;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #4db8ff;
+            text-shadow: 0 0 15px rgba(77, 184, 255, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .logo span {
+            color: #ff7eb3;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        
+        .highlight {
+            color: #4db8ff;
+            text-shadow: 0 0 10px rgba(77, 184, 255, 0.7);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 700px;
+            line-height: 1.6;
+            color: #e6f7ff;
+        }
+        
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .countdown-item {
+            background: rgba(32, 58, 67, 0.8);
+            border-radius: 15px;
+            padding: 20px 15px;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .countdown-value {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #4db8ff;
+            line-height: 1;
+            text-shadow: 0 0 10px rgba(77, 184, 255, 0.5);
+        }
+        
+        .countdown-label {
+            font-size: 1.1rem;
+            margin-top: 10px;
+            font-weight: 400;
+            color: #b3e0ff;
+        }
+        
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid #4db8ff;
+        }
+        
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #b3e0ff;
+            font-weight: 600;
+        }
+        
+        .info-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .contact {
+            margin-top: 40px;
+            font-size: 1.2rem;
+        }
+        
+        .contact a {
+            color: #4db8ff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .contact a:hover {
+            color: #ff7eb3;
+            text-decoration: underline;
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, #4db8ff, #ff7eb3);
+            border-radius: 10px;
+            position: relative;
+            animation: progress-animation 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes progress-animation {
+            0% { width: 65%; }
+            100% { width: 70%; }
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(77, 184, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 1rem;
+            color: #88c9f9;
+            text-align: center;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+            }
+            
+            .countdown-value {
+                font-size: 2.2rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <div class="logo">Marine<span>Magic</span></div>
+        
+        <h1>Website <span class="highlight">Under Development</span></h1>
+        
+        <p class="subtitle">
+            We're working hard to bring you an amazing new experience. 
+            Our site will be live in just 2 working days. Thank you for your patience!
+        </p>
+        
+        <div class="countdown-container">
+            <h2 class="countdown-title">Launching In</h2>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+        </div>
+        
+        <div class="info-box">
+            <h3 class="info-title">What to Expect</h3>
+            <p class="info-text">
+                Our new website will feature a modern design, improved performance, 
+                enhanced user experience, and exciting new features to better serve our visitors.
+                We appreciate your patience as we put the finishing touches on everything.
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2026 Marine Magic Safaris. All rights reserved.</p>
+            <p>Website under development. Please check back in 2 working days.</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating elements
+        const floatingElements = document.getElementById('floatingElements');
+        
+        for (let i = 0; i < 15; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            // Random size between 20px and 100px
+            const size = Math.random() * 80 + 20;
+            element.style.width = `${size}px`;
+            element.style.height = `${size}px`;
+            
+            // Random position
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.top = `${Math.random() * 100}%`;
+            
+            // Random animation duration and delay
+            const duration = Math.random() * 30 + 20;
+            const delay = Math.random() * 5;
+            element.style.animationDuration = `${duration}s`;
+            element.style.animationDelay = `${delay}s`;
+            
+            // Random opacity
+            element.style.opacity = Math.random() * 0.3 + 0.1;
+            
+            floatingElements.appendChild(element);
+        }
+        
+        // Countdown timer
+        function updateCountdown() {
+            // Set the target date to 2 working days from now
+            // Assuming working days are Monday to Friday
+            const now = new Date();
+            const target = new Date();
+            
+            // Calculate 2 working days
+            let workingDaysAdded = 0;
+            while (workingDaysAdded < 2) {
+                target.setDate(target.getDate() + 1);
+                // Check if it's a working day (Monday to Friday)
+                if (target.getDay() !== 0 && target.getDay() !== 6) {
+                    workingDaysAdded++;
+                }
+            }
+            
+            // Set the target time to 9:00 AM on that day
+            target.setHours(9, 0, 0, 0);
+            
+            const timeRemaining = target - now;
+            
+            if (timeRemaining <= 0) {
+                // Countdown finished
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                
+                // Update the message
+                document.querySelector('h1').innerHTML = 'Website <span class="highlight">Launching Soon!</span>';
+                document.querySelector('.subtitle').textContent = 'We\'re putting the final touches on our new website. Stay tuned for the big reveal!';
+                
+                return;
+            }
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            // Update the display
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Initial call to set the countdown
+        updateCountdown();
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        
+        // Add some interactivity to countdown items
+        const countdownItems = document.querySelectorAll('.countdown-item');
+        
+        countdownItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.4)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+            });
+        });
+        
+        // Animate the progress bar width
+        const progressBar = document.querySelector('.progress-bar');
+        let widthDirection = 1;
+        
+        function animateProgressBar() {
+            let currentWidth = parseFloat(progressBar.style.width) || 65;
+            
+            if (currentWidth >= 70) widthDirection = -1;
+            if (currentWidth <= 65) widthDirection = 1;
+            
+            currentWidth += 0.1 * widthDirection;
+            progressBar.style.width = `${currentWidth}%`;
+            
+            requestAnimationFrame(animateProgressBar);
+        }
+        
+        // Start the progress bar animation
+        animateProgressBar();
+    </script>
+</body>
+</html>
